@@ -1,6 +1,7 @@
 
 ## ToDo ##
-*	The SecurityProblem ConstructionProblem is untested.
+*	Need some additional basic validators.
+*	Need some additional basic ConfigPointTypes.
 *	Validators should describe their criteria so it can be included in sample files.
 *	WOULD LIKE TO HAVE A REQUIRE-ONE TYPE ConfigGroup
 *	As a convience, CP.getValue() should accept a default value.
@@ -53,6 +54,8 @@
 *	AppConfigDefinition might be better named AppConfigRuntimeDefinition, b/c it
 	is not a full definition - only the needed def for runtime (ie. no Loader info).
 *	.builder() should be a static method on ConfigPoint classes.
+*	The SecurityProblem ConstructionProblem is untested, however, this may not be needed
+	if the logic for finding child points is moved to a static method of ConfigPointGroup.
 
 ## Error / Problem Handling ##
 These are the different major types of problems w/ subtypes:
