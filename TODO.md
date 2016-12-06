@@ -1,7 +1,7 @@
 Until the code solidifies enough to start recording feature requests and bugs, here is the big sprawling ToDo list:
 
 *	~~Need some additional basic validators~~
-*	Need to print full error messages
+*	Need to print full error messages when the AppConfig is forced to stop
 *	Need to print full sample files
 *	Loader problems need to be handled in the same way as the other Problems
 *	~~Validators should describe their criteria so it can be included in sample files~~
