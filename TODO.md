@@ -1,17 +1,14 @@
 Until the code solidifies enough to start recording feature requests and bugs, here is the big sprawling ToDo list:
 
-*	-Need some additional basic validators-
-*	Need some additional basic ConfigPointTypes.
-*	Validators should describe their criteria so it can be included in sample files.
+*	~~Need some additional basic validators~~
+*	Need to print full error messages
+*	Need to print full sample files
+*	Loader problems need to be handled in the same way as the other Problems
+*	~~Validators should describe their criteria so it can be included in sample files~~
 *	WOULD LIKE TO HAVE A REQUIRE-ONE TYPE ConfigGroup
-*	As a convience, CP.getValue() should accept a default value.
-*	Aliases should throw an error if they contain commas
-*	Aliases should show a warning if they contain dots.  This could be used to
-	match legacy names, so no warning if contained in a fixed name Group.
 *	All ConfigPoints needs direct testing.  Not sure the best way to directly test.
 *	Are there AppConfig tests that blowup due to unconvertable values (can't turn it to an int)?
 *	Need to add blocking on getting App instances that are not ready.
-*	LoaderErrors need to be handled in the same way as the other errors in AppConfig.
 *	There needs to be a way to use AH for ServletConfig in an isolated scope.
 	These will need to be initiated out of sequence from the main AppConfig.
 	They may have no relation to the AppConfig.  Perhaps a separate instance-
@@ -56,3 +53,8 @@ Until the code solidifies enough to start recording feature requests and bugs, h
 *	.builder() should be a static method on ConfigPoint classes.
 *	The SecurityProblem ConstructionProblem is untested, however, this may not be needed
 	if the logic for finding child points is moved to a static method of ConfigPointGroup.
+*	Need some additional basic ConfigPointTypes.
+*	As a convenience, CP.getValue() should accept a default value.
+*	Aliases should throw an error if they contain commas
+*	Aliases should show a warning if they contain dots.  This could be used to
+	match legacy names, so no warning if contained in a fixed name Group.
