@@ -1,8 +1,6 @@
 *	The standard Properties loader loads everything to a HashTable, so the order is lost for error reporting.
 	Worse, there is record of line numbers for when a parse error happens, so the most specific we can be is
 	just to say that an error happened in the file.  May need a new implementation of this.
-*	ConfigPoints should validate their default value against any constraints
-	at construction time to ensure bad defaults cannot be spec'ed.
 *	If dynamic properties are supported, then there needs to be a way to do
 	consistent reads.  Two ways to handle this:
 	*	Get a read-key that would be associated w/ Value map.  Then have some way
