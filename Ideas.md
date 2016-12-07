@@ -22,3 +22,4 @@
 *	Add intentions to Loaders to indicate that a loader is intended to load
 	an entire group.  This would require that all required params in a group
 	must be present in via the loader.
+*	Handle multi-values.
