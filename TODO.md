@@ -1,5 +1,6 @@
 Until the code solidifies enough to start recording feature requests and bugs, here is the big sprawling ToDo list:
 
+*	~~Validate default values to ensure bad defaults cannot be spec'ed~~
 *	~~Need some additional basic validators~~
 *	~~Need to print full error messages when the AppConfig is forced to stop~~
 *	Need to print full sample files
