@@ -59,3 +59,4 @@ Until the code solidifies enough to start recording feature requests and bugs, h
 *	Aliases should throw an error if they contain commas
 *	Aliases should show a warning if they contain dots.  This could be used to
 	match legacy names, so no warning if contained in a fixed name Group.
+*	Eliminate the need for CommonsLang (very, very close to doing that).
