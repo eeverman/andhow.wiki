@@ -1,0 +1,1 @@
+**AndHow!** strong.valid.simple.AppConfiguration
