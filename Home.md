@@ -1,3 +1,6 @@
+# AndHow! strong.valid.simple.App_Configuration #
+A strongly typed configuration framework with detailed validation that is simple to use, for web apps, command line or any application environment.
+
 # Project Goals #
 *	Strong Typing.  Each Configuration Point *only* returns its appropriate type.
 	The getValue() method of a String ConfigPoint returns a String.
