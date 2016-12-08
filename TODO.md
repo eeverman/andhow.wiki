@@ -6,23 +6,6 @@ NOTE:  This list is being ported over to the GitHub Issues.  Crossed out issues 
 *	~~Need to print full sample files~~  Still need to add for CmdLineLoader
 *	~~Validators should describe their criteria so it can be included in sample files~~
 *	~~Need to add blocking on getting App instances that are not ready~~
-*	Explicitly handle the case of ConfigPointGroups extending other ConfigPointGroups.
-	This might be allows to build up and easily register nested groups of params,
-	but if two Groups extend the same base group, the 2nd child will bomb during
-	registration b/c the super points would attempt to register twice under different
-	names.  Super group w/ multiple child groups == bad / not allowed.
-	One place that might aggregate  (many super groups into a single subclass
-	Group) would be a module that has several logical groups.  When exposing
-	those groups to a larger app, it would be nice to roll those all into a single
-	Uber-Group so the parent app only has one group to register for that module.
-	In that case, the registration should register names based on the most
-	super-classy Group.
-*	Redirect AppConfig errors during tests to some place other than out.
-*	Add Password string that doesn't spew its values to the log.
-*	Need to define how multiple entries for the same point are handled, even
-	from the same loader (ie two entries in a prop file).  Right now I think the
-	first would win, but maybe that should just throw an error?  What about multi-
-	entries on the cmd-line?
 *	Separate from forcedValues, the AppConfig should accept default values for
 	cases where the app wants to create defaults if nothing is spec'ed.  This would
 	be implemented by adding a FixedValueLoader at the end of the chain.
