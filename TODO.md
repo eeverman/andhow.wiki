@@ -6,12 +6,7 @@ NOTE:  This list is being ported over to the GitHub Issues.  Crossed out issues 
 *	~~Need to print full sample files~~  Still need to add for CmdLineLoader
 *	~~Validators should describe their criteria so it can be included in sample files~~
 *	~~Need to add blocking on getting App instances that are not ready~~
-*	Separate from forcedValues, the AppConfig should accept default values for
-	cases where the app wants to create defaults if nothing is spec'ed.  This would
-	be implemented by adding a FixedValueLoader at the end of the chain.
-*	AppConfigDefinition might be better named AppConfigRuntimeDefinition, b/c it
-	is not a full definition - only the needed def for runtime (ie. no Loader info).
-*	.builder() should be a static method on ConfigPoint classes.
+*	~~.builder() should be a static method on ConfigPoint classes~~
 *	The SecurityProblem ConstructionProblem is untested, however, this may not be needed
 	if the logic for finding child points is moved to a static method of ConfigPointGroup.
 *	Need some additional basic ConfigPointTypes.
