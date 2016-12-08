@@ -7,7 +7,3 @@ NOTE:  This list is being ported over to the GitHub Issues.  Crossed out issues 
 *	~~Validators should describe their criteria so it can be included in sample files~~
 *	~~Need to add blocking on getting App instances that are not ready~~
 *	~~.builder() should be a static method on ConfigPoint classes~~
-*	Aliases should throw an error if they contain commas
-*	Aliases should show a warning if they contain dots.  This could be used to
-	match legacy names, so no warning if contained in a fixed name Group.
-*	Eliminate the need for CommonsLang (very, very close to doing that).
