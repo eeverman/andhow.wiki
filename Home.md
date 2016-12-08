@@ -1,4 +1,4 @@
-# AndHow! strong.valid.simple.App_Configuration #
+# AndHow! strong.valid.simple.AppConfiguration #
 A strongly typed configuration framework with detailed validation that is simple to use, for web apps, command line or any application environment.
 
 # Project Goals #
