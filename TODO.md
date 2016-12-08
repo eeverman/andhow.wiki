@@ -3,13 +3,13 @@ Until the code solidifies enough to start recording feature requests and bugs, h
 *	~~Validate default values to ensure bad defaults cannot be spec'ed~~
 *	~~Need some additional basic validators~~
 *	~~Need to print full error messages when the AppConfig is forced to stop~~
-*	Need to print full sample files
+*	~~Need to print full sample files~~  Still need to add for CmdLineLoader
 *	Loader problems need to be handled in the same way as the other Problems
 *	~~Validators should describe their criteria so it can be included in sample files~~
 *	WOULD LIKE TO HAVE A REQUIRE-ONE TYPE ConfigGroup
 *	All ConfigPoints needs direct testing.  Not sure the best way to directly test.
 *	Are there AppConfig tests that blowup due to unconvertable values (can't turn it to an int)?
-*	Need to add blocking on getting App instances that are not ready.
+*	~~Need to add blocking on getting App instances that are not ready~~
 *	There needs to be a way to use AH for ServletConfig in an isolated scope.
 	These will need to be initiated out of sequence from the main AppConfig.
 	They may have no relation to the AppConfig.  Perhaps a separate instance-
