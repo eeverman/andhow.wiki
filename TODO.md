@@ -5,14 +5,7 @@ NOTE:  This list is being ported over to the GitHub Issues.  Crossed out issues 
 *	~~Need to print full error messages when the AppConfig is forced to stop~~
 *	~~Need to print full sample files~~  Still need to add for CmdLineLoader
 *	~~Validators should describe their criteria so it can be included in sample files~~
-*	All ConfigPoints needs direct testing.  Not sure the best way to directly test.
-*	Are there AppConfig tests that blowup due to unconvertable values (can't turn it to an int)?
 *	~~Need to add blocking on getting App instances that are not ready~~
-*	There needs to be a way to use AH for ServletConfig in an isolated scope.
-	These will need to be initiated out of sequence from the main AppConfig.
-	They may have no relation to the AppConfig.  Perhaps a separate instance-
-	based AppConfig (one that you create and hold a reference too, instead of
-	a static single instance one).
 *	Direct ConfigPointGroups to be written to SytemProps (or other).  This would
 	expose writable system properties to the system.  For instance, if there
 	is a system level connection timeout that reads a system property to find
