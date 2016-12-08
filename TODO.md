@@ -6,20 +6,6 @@ NOTE:  This list is being ported over to the GitHub Issues.  Crossed out issues 
 *	~~Need to print full sample files~~  Still need to add for CmdLineLoader
 *	~~Validators should describe their criteria so it can be included in sample files~~
 *	~~Need to add blocking on getting App instances that are not ready~~
-*	Direct ConfigPointGroups to be written to SytemProps (or other).  This would
-	expose writable system properties to the system.  For instance, if there
-	is a system level connection timeout that reads a system property to find
-	a default value, creating a ConfigPoint and marking is as 'write to sys props'
-	with a specific name would provide a way to config that thru AH.
-	The need for this is known at the group level, so perhaps groups would extend
-	interfaces that include a static method that handles the disposition?
-*	Create a JNDI loader.  This will expose some issues w/ dealing w/ configed
-	values that are non-string.  For instance, a JNDI param may already be an
-	Integer, instead of needing to be converted from a string.
-*	All loaders should complain bitterly if there is an unmatched value.
-	Since some apps must deal w/ legacy params, there should be a ConfigPointGroup
-	subclass _FixedNameConfigPointGroup_ that uses only the default name or
-	explicit name w/o any package prefix.
 *	Explicitly handle the case of ConfigPointGroups extending other ConfigPointGroups.
 	This might be allows to build up and easily register nested groups of params,
 	but if two Groups extend the same base group, the 2nd child will bomb during
