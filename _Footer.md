@@ -1,1 +1,1 @@
-**AndHow!** _strong.valid.simple.AppConfiguration_
+**AndHow!** _strong.valid.simple.AppConfiguration_ _**&?!**_
