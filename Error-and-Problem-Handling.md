@@ -10,12 +10,12 @@ These are the different major types of problems w/ subtypes:
 	* Security exception - unable to read fields in ConfigGroups
 	* Default value is invalid
 	* Validation configuration is invalid
-*	LoaderProblem (Loader only context - **NOT YET IMPLEMENTED**)
+*	LoaderProblem
 	* read IO error
 	* Parse error where the point is unknown
 	* Unfound file (but is indicated to be required)
-	* Unrecognized point name
-*	PointValueProblem (Point and Loader context)
+	* Unrecognized point name  **NOT YET IMPLEMENTED**
+*	ValueProblem (Problem and Loader context)
 	* Not valid
 	* String conversion error
 	* Coersion error (from jndi objects)
