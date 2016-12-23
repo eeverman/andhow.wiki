@@ -16,3 +16,21 @@ Here are a few examples of the _QSPT_ trimming behavior, using ... to represent 
 * ...some "words" you said... &nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;&nbsp;&nbsp;&nbsp; some "words" you said &nbsp;&nbsp;&nbsp;_(No special quote handling here)_
 * ..".some "words" you said.".. &nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;&nbsp;&nbsp;&nbsp; .some "words" you said.
 * .."".. &nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;&nbsp;&nbsp;&nbsp; \[\[Empty String]] &nbsp;&nbsp;&nbsp;_(Using quotes, it is possible to assign an empty string)_
+
+## Working with Loaders
+Loaders handle the details of reading properties from different types of sources.  Loaders try to isolate you from the quirks of those sources, but that is not always possible.  
+
+Loaders consider it an error to find a duplicate entry for a property - This is by design.  It is expected that multiple loaders will be used and that those loaders may each find a value for the same property - In that case the first loader to find a property 'wins' for assigning that value.  By contrast, if the command line arguments contain two entries for the same property, the `CmdLineLoader` sees that as ambiguous and will stop the application startup.
+
+Loaders have minor quirks due to their underlying data sources.  Most are minor and won't affect you unless you are dealing with edge cases, such as attempting to assign empty strings or whitespace as values.  Below is a summary of known Loader quirks.
+
+### `CmdLineLoader` - Loads Properties from command line arguments
+The JVM considers whitespace as breaks between values, however, they can be escaped with a backslash to include them in the value passed to the `CmdLineLoader`.  After the CmdLineLoader receives the value, each individual Property will use its Trimmer to remove whitespace according to its own rules.  Generally that means the `QuotedSpacePreservingTrimmer` for strings and the `TrimToNullTrimmer` for everything else.
+_TODO: Need examples here, but they will need to be separate for bash and windows_
+
+### `PropFileLoader` - Loads Properties from a java .properties file
+The `PropFileLoader` uses the `java.util.Properties` class to do read properties, so several behaviours are determined by that class. 
+
+In rare cases, whitespace handling of the JVM Properties file parser may be an issue.  The property value is generally terminated by the end of the line. White space following the property value is not ignored, and is treated as part of the property value.  This is not a problem in most cases because by default, non-string properties have a Trimmer that removes all whitespace.  String properties have a Trimmer that removes all whitespace unless enclosed in double quotes.  However, the Trimmer can be assigned to other implementations - if you do that, be aware of this implication.
+
+The `PropFileLoader` is unable to detect duplicate properties (i.e., the same key value appearing more than once).   Instead of aborting the application startup with an error, only the last of the property values in the file will be used.  This is a basic limitation of the JVM Properties class, which silently ignores multiple entries, each value overwriting the last.
