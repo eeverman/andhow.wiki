@@ -1,5 +1,10 @@
 _This is just a start w/ bits added as they come up_
 
+## Unrecognized Property Names
+If a loader finds a property name it does not recognize, its considered an error and the application startup will abort.  This is generally a _good_ thing because its possible an unrecognized name is a mistake.  Its also fairly easy to add parameters to the list of expected parameters when dealing with legacy systems.
+
+ToBeImplemented: The SystemProperties and JNDIContext loaders do not enforce this rule.
+
 ## Whitespace Handling
 Whitespace is generally removed from values and is handled by each Property by a `Trimmer` class.  The `StrProp` uses the `QuotedSpacePreservingTrimmer` which will preserve whitespace inside of double quotes.  All other standard properties use the `TrimToNullTrimmer`.
 
