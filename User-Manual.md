@@ -17,6 +17,12 @@ Here are a few examples of the _QSPT_ trimming behavior, using ... to represent 
 * ..".some "words" you said.".. &nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;&nbsp;&nbsp;&nbsp; .some "words" you said.
 * .."".. &nbsp;&nbsp;&nbsp;&nbsp;::&nbsp;&nbsp;&nbsp;&nbsp; \[\[Empty String]] &nbsp;&nbsp;&nbsp;_(Using quotes, it is possible to assign an empty string)_
 
+## Null Handling
+In most of the property sources (property files, cmd line, etc), there is no direct way to indicate a null, or to distinguish it from an empty string.  The currently handling is this:
+* Attempting to set a property (other than a Flag type property) to an empty or all whitespace will be ignored.  The Trimmer trims the value to null, and null values are ignored.
+* Setting a Flag type property to an empty string or all whitespace is considered turning the flag 'on' and is equivalent to setting it equal to true.
+* _A pending feature is to add a special String value that would allow explicitly setting nulls._
+
 ## Working with Loaders
 Loaders handle the details of reading properties from different types of sources.  Loaders try to isolate you from the quirks of those sources, but that is not always possible.  
 
