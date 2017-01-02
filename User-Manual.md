@@ -59,6 +59,9 @@ would create an JNDI resource with an `Integer` value of 10 at the URI `java:com
 For similar configuration other vendors may place that value at `java:org.acme.RETRY_SETTING`.
 
 Given the variability, AndHow searches for property names at both locations: `comp/env/` or `[NO ROOT]`.  AndHow will also look for properties named with the more JNDI-ish, swapping the dots for slashes.  From the example above, AndHow would look for the RETRY_SETTING at the following JNDI URLs:
-java:comp/env/org.acme.RETRY_SETTING
-java:comp/env/org.acme.RETRY_SETTING
-java:comp/env/org.acme.RETRY_SETTING
+* java:comp/env/org/acme/RETRY_SETTING
+* java:org/acme/RETRY_SETTING
+* java:comp/env/org.acme.RETRY_SETTING
+* java:org.acme.RETRY_SETTING
+
+You can also change or augment the JNDI roots (the comp/env portion of the url) that are tried by setting `yarnandtail.andhow.load.JndiLoader.CONFIG` properties.
