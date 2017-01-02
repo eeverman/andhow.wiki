@@ -55,13 +55,15 @@ Most web or service applications use JNDI for configuration.  The JNDI context i
   ...
 </Context>
 ```
-would create an JNDI resource with an `Integer` value of 10 at the URI `java:comp/env/org.acme.RETRY_SETTING`.
+would create an JNDI resource with an `Integer` value of 10 at the URL `java:comp/env/org.acme.RETRY_SETTING`.
 For similar configuration other vendors may place that value at `java:org.acme.RETRY_SETTING`.
 
-Given the variability, AndHow searches for property names at both locations: `comp/env/` or `[NO ROOT]`.  AndHow will also look for properties named with the more JNDI-ish, swapping the dots for slashes.  From the example above, AndHow would look for the RETRY_SETTING at the following JNDI URLs:
+Given the variability, both common locations are searched: `comp/env/` or `[NO ROOT]`.  The JndiLoader will also look for properties named with more _JNDI-ish_ style names, swapping the dots for slashes.  From the example above, the loader would look for RETRY_SETTING at the following JNDI URLs:
 * java:comp/env/org/acme/RETRY_SETTING
 * java:org/acme/RETRY_SETTING
 * java:comp/env/org.acme.RETRY_SETTING
 * java:org.acme.RETRY_SETTING
 
-You can also change or augment the JNDI roots (the comp/env portion of the url) that are tried by setting `yarnandtail.andhow.load.JndiLoader.CONFIG` properties.
+You can change or augment the JNDI roots (the comp/env portion of the url) that are tried by setting `yarnandtail.andhow.load.JndiLoader.CONFIG` properties.  It is considered a fatal error to find multiple entries for a property at these URL variations, since they would be ambiguous.
+
+JNDI configuration is already typed - In the example above, the "10" is already converted to an Integer of value 10.  Thus, the JndiLoader expects to find either a value of the exact same type as the destination Property, or, a string that can be converted to that type (just like other loaders).  No type conversions, such as from an Integer to a Long, are done and are considered fatal errors.
