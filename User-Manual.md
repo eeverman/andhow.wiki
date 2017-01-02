@@ -45,3 +45,14 @@ The `PropFileLoader` uses the `java.util.Properties` class to do read properties
 In rare cases, whitespace handling of the JVM Properties file parser may be an issue.  The property value is generally terminated by the end of the line. White space following the property value is not ignored, and is treated as part of the property value.  This is not a problem in most cases because by default, properties have Trimmers that remove whitespace.  Other Trimmer implementations can be assigned to properties, however, so be aware of the implementations if your are using non-default Trimmers.
 
 The `PropFileLoader` is unable to detect duplicate properties (i.e., the same key value appearing more than once in a prop file).   Instead of aborting the application startup with an error, only the last of the property values in the file is assigned.  This is a basic limitation of the JVM `Properties` class, which silently ignores multiple entries, each value overwriting the last.
+
+### `JndiLoader` - Loads Properties from the JNDI Context
+Most web or service applications use JNDI for configuration.  The JNDI context is typically provided by the application container (such as Tomcat, JBoss or Jetty) and how JNDI parameters are configured varies by vendor.  Using Tomcat as an example, an entry in the context.xml file like this:
+```
+<Context>
+  ...
+  <Environment name="org.acme.RETRY_SETTING" value="10" type="java.lang.Integer" override="false"/>
+  ...
+</Context>
+```
+would create an JNDI resource with an Integer value of 10 at the URI `java:comp/env/org.acme.RETRY_SETTING`
