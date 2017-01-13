@@ -58,7 +58,7 @@ Most web or service applications use JNDI for configuration.  The JNDI context i
 would create an JNDI resource with an `Integer` value of 10 at the URL `java:comp/env/org.acme.RETRY_SETTING`.
 For similar configuration other vendors may place that value at `java:org.acme.RETRY_SETTING`.
 
-Given the variability, both common locations are searched: `comp/env/` or `[NO ROOT]`.  The JndiLoader will also look for properties named with more _JNDI-ish_ style names, swapping the dots for slashes.  From the example above, the loader would look for RETRY_SETTING at the following JNDI URLs:
+Given the variability, both common locations are searched: `comp/env/` or `[NO ROOT]`.  The JndiLoader will also look for properties named with more _JNDI-ish_ style names, swapping the dots for slashes in both standard canonical property names and aliases.  From the example above, the loader would look for RETRY_SETTING at the following JNDI URLs:
 * java:comp/env/org/acme/RETRY_SETTING
 * java:org/acme/RETRY_SETTING
 * java:comp/env/org.acme.RETRY_SETTING
