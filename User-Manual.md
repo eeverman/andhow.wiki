@@ -1,5 +1,12 @@
 _This is just a start w/ bits added as they come up_
 
+## Property Names are CaSe InSeNsItIvE
+For ease of use and compatibility with Windows environment variable names, property names are case insensitive\*.  Proper case names are still used internally for reporting and when creating configuration samples, but values are read and recognize from configuration sources regardless of case.
+
+There is one exception:  JNDI is inherently case sensitive.  When loading from most configuration sources, loaders read through the list of available property names from the source to see if any names match up with any known names.  This isn't possible with JNDI, which may tie into other systems (like LDAP) and have a nearly limitless number of values.  Instead, the JNDI loader attempts to lookup the names of known properties in JNDI to see if they exist.  The loader cannot try every combination of capitalization, thus, the JNDI loader must remain case sensitive.
+
+\* If you know your code will not be running on a Windows system, it is possible to replace the `BasicNamingStrategy` with a custom implementation that would retain case sensitivity.
+
 ## Unrecognized Property Names
 If a loader finds a property name it does not recognize, its considered an error and the application startup will abort.  This is generally a _good_ thing because its possible an unrecognized name is a mistake.  Its also fairly easy to add parameters to the list of expected parameters when dealing with legacy systems.
 
