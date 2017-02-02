@@ -8,9 +8,9 @@ There is one exception:  JNDI is inherently case sensitive.  When loading from m
 \* If you know your code will not be running on a Windows system, it is possible to replace the `BasicNamingStrategy` with a custom implementation that would retain case sensitivity.
 
 ## Unrecognized Property Names
-If a loader finds a property name it does not recognize, its considered an error and the application startup will abort.  This is generally a _good_ thing because its possible an unrecognized name is a mistake.  Its also fairly easy to add parameters to the list of expected parameters when dealing with legacy systems.
+Where possible, loaders consider unrecognized property names an error and the application startup will abort.  This is generally a _good_ thing because its possible an unrecognized name is a mistake.  Its also fairly easy to add parameters to the list of expected parameters when dealing with legacy systems.
 
-ToBeImplemented: The SystemProperties and JNDIContext loaders do not enforce this rule.
+See the documentation for each loader to see which loaders consider unrecognized properties an error vs ignoring them.
 
 ## Whitespace Handling
 Whitespace is generally removed from values and is handled by each Property by a `Trimmer` class.  The `StrProp` uses the `QuotedSpacePreservingTrimmer` which will preserve whitespace inside of double quotes.  All other standard properties use the `TrimToNullTrimmer`.
