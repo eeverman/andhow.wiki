@@ -29,4 +29,4 @@ Strongly typed configuration with detailed validation that is simple to use for 
 	An *in* alias provides a short name to read from a source, such as a property file or from command line.
 	An *out* alias provides an alternate name used to export the property.
 	A `GroupExport` annotation on a `PropertyGroup` will direct AndHow to export property value to some other
-	form - Currently exporting to SystemProperties is the only option supported, but that covers a lot of legacy code.
+	form - Currently exporting to SystemProperties is the only option supported, but that covers a lot of legacy code.  For an example of this in use, see the [NwisConfig Interface in this file](https://github.com/eeverman/andhow/blob/master/andhow-usage-examples/src/main/java/org/dataprocess/SampleAppConfiguration.java).  Note the use of the `GroupExport` annotation and the aliases used on the properties in that group.
