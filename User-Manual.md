@@ -42,16 +42,18 @@ Loaders consider it an error to find a duplicate entry for a property - This is 
 
 Loaders have minor quirks due to their underlying data sources.  Most are minor and won't affect you unless you are dealing with edge cases, such as attempting to assign empty strings or whitespace as values.  Below is a summary of known Loader quirks.
 
-### `CmdLineLoader` - Loads Properties from command line arguments
-The JVM considers whitespace as breaks between values, however, they can be escaped with a backslash to include them in the value passed to the `CmdLineLoader`.  After the CmdLineLoader receives the value, each individual Property will use its Trimmer to remove whitespace according to its own rules.  Generally that means the `QuotedSpacePreservingTrimmer` for strings and the `TrimToNullTrimmer` for everything else.
+### `StringArgumentLoader` - Implicitly used to load Properties from command line arguments
+This loader is used implicitly when `AndHow.builder().cmdLineArgs(String[] args)` is called.
+It can also be used explicitly by adding it as a loader with a list of string arguments to be parsed in its constructor.
+After the StringArgumentLoader receives the value, each individual Property will use its Trimmer to remove whitespace according to its own rules.  Generally that means the `QuotedSpacePreservingTrimmer` for strings and the `TrimToNullTrimmer` for everything else.
 _TODO: Need examples here, but they will need to be separate for bash and windows_
 
-### `PropFileLoader` - Loads Properties from a java .properties file
-The `PropFileLoader` uses the `java.util.Properties` class to do read properties, so several behaviours are determined by that class. 
+### `PropertyFileOnClasspathLoader` & `PropertyFileOnFilesystemLoader` - Loads Properties from a java .properties file
+These two loaders use the `java.util.Properties` class to do read properties, so several behaviours are determined by that class. 
 
 In rare cases, whitespace handling of the JVM Properties file parser may be an issue.  The property value is generally terminated by the end of the line. White space following the property value is not ignored, and is treated as part of the property value.  This is not a problem in most cases because by default, properties have Trimmers that remove whitespace.  Other Trimmer implementations can be assigned to properties, however, so be aware of the implementations if your are using non-default Trimmers.
 
-The `PropFileLoader` is unable to detect duplicate properties (i.e., the same key value appearing more than once in a prop file).   Instead of aborting the application startup with an error, only the last of the property values in the file is assigned.  This is a basic limitation of the JVM `Properties` class, which silently ignores multiple entries, each value overwriting the last.
+These loaders are unable to detect duplicate properties (i.e., the same key value appearing more than once in a file).   Instead of aborting the application startup with an error, only the last of the property values in the file is assigned.  This is a basic limitation of the JVM `Properties` class, which silently ignores multiple entries, each value overwriting the last.
 
 ### `JndiLoader` - Loads Properties from the JNDI Context
 Most web or service applications use JNDI for configuration.  The JNDI context is typically provided by the application container (such as Tomcat, JBoss or Jetty) and how JNDI parameters are configured varies by vendor.  Using Tomcat as an example, an entry in the context.xml file like this:
