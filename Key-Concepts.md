@@ -4,3 +4,7 @@
 *	Properties have deterministic canonical names, just like Java classes.  Use these canonical names to specify values in a configuration source, such as JNDI, property files, cmd line, etc..  If you don't like the names or need to match legacy code, you can add aliases to properties.
 *	A group of related properties is a `PropertyGroup`.  A PropertyGroup is declared as an interface and contains `public static final` `Properties`.
 *	An application must have  single, defined *entry point* where configuration is loaded.  AndHow enforces this by blowing up if it is initiated a second time which is a feature called *failing fast*.  This situation is risky, since it means that the configuration is non-deterministic, perhaps based on the order of loading.
+
+## Minor design considerations
+*	Frequently used classes, like Property type, use very short names.  Examples: `StrProp` and `LngProp`
+*	Less commonly used classes that might have unclear meanings, use fully explicit names, like `EnviromentVariableLoader` and `PropertyFileOnFilesystemLoader`.
