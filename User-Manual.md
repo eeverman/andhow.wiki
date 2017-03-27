@@ -77,3 +77,13 @@ You can change or augment the JNDI roots (the comp/env portion of the url) that 
 
 JNDI configuration is already typed - In the example above, the "10" is already converted to an Integer of value 10.  Thus, the JndiLoader expects to find either a value of the exact same type as the destination Property, or, a string that can be converted to that type (just like other loaders).  No type conversions, such as from an Integer to a Long, are done and are considered fatal errors.  String values are assumed to already be in final form and no trimming is done of string values, thus, whitespace padding will be preserved.
 Since JNDI is used widely for multiple types of configuration and resources, the JndiLoader does not complain if it finds unrecognized URLs in the JNDI context.
+
+## `EnviromentVariableLoader` and `SystemPropertyLoader` - Load properties from the host environment / system properties
+The host environment and system properties both function as big hashmaps.  Thus, string to type conversion takes place for these incoming properties.  Environment variables are ALL CAPS on Windows systems and case sensitive on all other systems - This is the primary reason why AndHow is case insensitive by default.
+## `FixedValueLoader` - A debug and/or test loader not intended for production
+To set a fixed configuration state for unit testing, this loader can be used to hard-code configuration values for tests.  Note that AndHow will complain (i.e., blow up with a fatal RuntimeException) if you try to re-initiate it with new values, as you would normally do in a series of unit tests.  To allow this type of testing to happen, you need an `AndHow.Reloader`.  To do that, create a test base class [like this](https://github.com/eeverman/andhow/blob/master/andhow/src/test/java/org/yarnandtail/andhow/AndHowTestBase.java), which includes the `AndHow.Reloader` as a static field.  In test classes, subclass your base class and use this pattern of building AndHow:
+```Java
+AndHow.builder()
+	...
+	.reloadForNonPropduction(reloader); //this instead of the typical .build();
+```
