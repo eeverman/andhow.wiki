@@ -1,1 +1,1 @@
-_**&?!**_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_strong.simple.valid.AppConfiguration_
+_**&?!**_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_strong.valids.simple.AppConfiguration_
