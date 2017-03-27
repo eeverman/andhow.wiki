@@ -1,4 +1,5 @@
 # AndHow! strong.valid.simple.AppConfiguration #
+Strongly typed configuration with detailed validation that is simple to use for web apps, command line or any application environment.
 
 # Features #
 *	Strong Typing.  Configuration **Property**s are typed and _only_ return that type.
@@ -20,6 +21,5 @@
 	Libraries/modules can present their entire configuration API as a PropertyGroup.
 *	Extensible value types and configuration sources.  New types and sources of
 	configuration (such as from a db) can be easily added.
-*	Clear error messages.  Using Property validation rules and type data,
-	detailed error messages can be constructed.
-
+*	Clear error messages.  Because Properties include metadata like name, description,
+	type and validation rules, detailed error messages can be constructed.
