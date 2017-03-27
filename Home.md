@@ -1,5 +1,4 @@
-# AndHow! strong.simple.valid.AppConfiguration #
-A strongly typed configuration framework with detailed validation that is simple to use, for web apps, command line or any application environment.
+# AndHow! strong.valid.simple.AppConfiguration #
 
 # Features #
 *	Strong Typing.  Configuration **Property**s are typed and _only_ return that type.
