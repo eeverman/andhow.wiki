@@ -1,15 +1,17 @@
 # AndHow! strong.simple.valid.AppConfiguration #
 A strongly typed configuration framework with detailed validation that is simple to use, for web apps, command line or any application environment.
 
-# Project Goals #
+# Features #
 *	Strong Typing.  Configuration **Property**s are typed and _only_ return that type.
 	The getValue() method of the **StrProp** (String Property) returns a String.
 	The getValue() method of an **IntProp** (Integer Property) returns an Integer.
 *	Detailed validation.  Each Property can be required or optional.
 	Strings can be matched to regex, bounds applied to numbers, etc..
-*	Simple setup via builders.  Simple starting configuration via auto-generated sample files.
-*	No properties names hidden in source code. Application code uses hard references
-	to Property objects which supply configured values, e.g.: **MY_CONFIG_PROPERTY.getValue();**
+*	Simple construction via builders.
+*	Simple initial configuration via auto-generated sample files.
+*	Use configuration Properties in code just like Java constants, e.g.: **MY_CONFIG_PROPERTY.getValue();**
+	This eliminates a problematic aspect of most configuration strategies, which require
+	value keys buried in your source code, e.g.: `hashMap.get("HiddenMagicKey");`
 *	Fail-Fast.  Type conversion and validation are applied at startup, rather than at use.
 *	Managed session.  A single application configuration initiation point is enforced.
 	Race conditions or missing initiation *fails* rather than returning null for properties.
@@ -21,5 +23,4 @@ A strongly typed configuration framework with detailed validation that is simple
 	configuration (such as from a db) can be easily added.
 *	Clear error messages.  Using Property validation rules and type data,
 	detailed error messages can be constructed.
-
 
