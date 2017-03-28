@@ -12,6 +12,8 @@ JNDI provides a Java standard way to configure an app, but doesn’t have a buil
 
 To application code, JNDI presents as an Object hash map.  Retrieving values requires using 'magic key strings' sprinkled in your code and casting the returned value to a specific type.  Short of a complete, correct and well commented application context file w/ JNDI properties, there is no central documentation.
 
+For applications running in containers, most organizations use JNDI.  However, those same organizations likely struggle with the limitations of JNDI, particularly when dealing with passwords and environment configuration.  JNDI turns out to be an essential part of configuration, but just a single piece, alongside environmental variables, system properties and possibly properties files.  AndHow helps stitch it all back together.
+
 Commons Configuration
 -------------------------
 An Apache project that loads properties from many sources, like AndHow.  It is a well established and active project with some features that AndHow does not have, including multi-value properties and updatable properties.
