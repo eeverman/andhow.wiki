@@ -24,6 +24,20 @@ To application code, Commons Config presents similar to JDBC with 'magic strings
 `config.getInt(“property.name”);	//similar to fetching value from JDBC`
 but that conversion will fail at the time it is encountered, not at startup.
 
+[Typesafehub Config](https://github.com/typesafehub/config) & [Kong](http://advantageous.github.io/konf/)
+These both claim to be _typesafe_, but values are converted to the proper type at _retrieval_ time using a typed accessor method.  For example, retrieving a value from either one looks something like this (warning, not real code):
+value, both require you to do something like this: 
+`int inValue = config.getInt("my.magic.key");`
+
+This is problematic for several reasons.  First, there is no guarantee that 'my.magic.key' is intended to be an integer.  The getInt method returns an int, but maybe this value is supposed to be a long or a string.  Second, conversion happens at _access time_, meaning that if the supplied value cannot be converted to an integer, you won't know it until your application fails during use - This is called _failing late_.  It is far better to _fail fast_ at startup by type checking your values when they are loaded.  Finally, 'my.magic.key' is a hardcoded string in your code, something coders know they should avoid for good reason.
+
+By contrast, an AndHow property are declared with a type, validation and a description like this:
+`IntProp MAX_TREADS = IntProp.builder().mustBeGreaterThan(0).required()
+			.description("Max number of threads to allow for parallel calcs").build();`
+Using an AndHow property looks like this:
+`int maxThreads = MAX_TREADS.getValue();`
+
+If `MAX_TREADS` is given a value that is not an integer, less than zero, or is not assigned a value, the application will throw a RuntimeException at startup (when you want it), rather than mysteriously fail at some later point when the portion of the application using the property is accessed.
 
 DROP - A USGS configuration tool
 -------------------------
