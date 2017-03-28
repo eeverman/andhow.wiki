@@ -25,6 +25,7 @@ To application code, Commons Config presents similar to JDBC with 'magic strings
 but that conversion will fail at the time it is encountered, not at startup.
 
 [Typesafehub Config](https://github.com/typesafehub/config) & [Kong](http://advantageous.github.io/konf/)
+-------------------------
 These both claim to be _typesafe_, but values are converted to the proper type at _retrieval_ time using a typed accessor method.  For example, retrieving a value from either one looks something like this (warning, not real code):
 value, both require you to do something like this: 
 `int inValue = config.getInt("my.magic.key");`
