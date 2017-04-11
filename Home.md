@@ -1,6 +1,8 @@
 # AndHow! strong.valid.simple.AppConfiguration #
 Strongly typed configuration with detailed validation that is simple to use for web apps, command line or any application environment.
 
+![High level view of AndHow in an application](https://drive.google.com/open?id=0B0bYCv_LKPHqZ2p3OFFjbUFJbWM)
+
 # Features #
 *	Strong Typing.  Configuration **Property**s are typed and _only_ return that type.
 	The getValue() method of the **StrProp** (String Property) returns a String.
