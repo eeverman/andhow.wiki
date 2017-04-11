@@ -1,7 +1,7 @@
 # AndHow! strong.valid.simple.AppConfiguration #
 Strongly typed configuration with detailed validation that is simple to use for web apps, command line or any application environment.
 
-![High level view of AndHow in an application](http://drive.google.com/file/d/0B0bYCv_LKPHqZ2p3OFFjbUFJbWM/view?usp=sharing)
+![High level view of AndHow in an application](https://lh3.googleusercontent.com/yB0r-zQHuJPoquc-N-QuoK51J7MEgoslhOih5oK8AE6bJuBeOym9FncICp-BZAChN_haZsN6=w2610-h1600-rw)
 
 # Features #
 *	Strong Typing.  Configuration **Property**s are typed and _only_ return that type.
