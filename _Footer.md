@@ -1,1 +1,1 @@
-_**&?!**_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_strong.valid.simple.AppConfiguration_
+Note:  The documentation in this wiki is out of date.  Please see https://sites.google.com/view/andhow/home instead.
