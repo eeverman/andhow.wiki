@@ -1,3 +1,5 @@
+# The documentation on this wiki is now out of date.  Please refer to https://sites.google.com/view/andhow/home instead #
+
 # AndHow! strong.valid.simple.AppConfiguration #
 Strongly typed configuration with detailed validation that is simple to use for web apps, command line or any application environment.
 
