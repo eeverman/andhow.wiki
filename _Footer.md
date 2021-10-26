@@ -1,1 +1,1 @@
-Note:  The documentation in this wiki is out of date.  Please see https://sites.google.com/view/andhow/home instead.
+Note:  The documentation in this wiki is out of date.  Please see https://www.andhowconfig.org instead.
