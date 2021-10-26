@@ -39,7 +39,3 @@ Using an AndHow property looks like this:
 `int maxThreads = MAX_TREADS.getValue();`
 
 If `MAX_TREADS` is given a value that is not an integer, less than zero, or is not assigned a value, the application will throw a RuntimeException at startup (when you want it), rather than mysteriously fail at some later point when the portion of the application using the property is accessed.
-
-DROP - A USGS configuration tool
--------------------------
-DROP reads from system properties, JNDI and properties files.  It does not distinguish between null values and an uninitiated system.  It also doesn’t complain if it is initiated multiple times.  All DROP values are untyped (strings) with no validation.
